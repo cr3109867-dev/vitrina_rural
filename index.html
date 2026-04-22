@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Vitrina Rural Plus: proyecto web interactivo para portafolio estudiantil, con filtros, búsqueda, modal, estadísticas y formulario validado." />
-  <title>Vitrina Rural Plus</title>
+  <title>Sabor Local POS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,8 +16,9 @@
       <a href="#inicio" class="brand">
         <span class="brand__mark">VR+</span>
         <div>
-          <strong>Vitrina Rural Plus</strong>
-          <small>Proyecto de portafolio web</small>
+          <strong>Sabor Local</strong>
+          <small>Sistema de pedidos digital</small>
+          
         </div>
       </a>
 
@@ -40,10 +41,10 @@
       <section class="hero" id="inicio">
         <div class="hero__content">
           <span class="badge">Semana 7 · Modificación, personalización y ajuste</span>
-          <h1>Una vitrina digital lista para estudiar, personalizar, ejecutar y mostrar en GitHub.</h1>
+          <h1>Sistema digital para gestionar pedidos en un restaurante moderno.</h1>
           <p>
-            Este proyecto fue diseñado para que los estudiantes no solo vean código, sino que lo entiendan,
-            lo modifiquen, lo prueben y lo conviertan en una pieza sólida de portafolio.
+           Aplicación web interactiva para visualizar productos, gestionar pedidos
+           y mejorar la experiencia del cliente en un entorno digital.
           </p>
 
           <div class="hero__actions">
@@ -256,6 +257,19 @@
           </form>
         </div>
       </section>
+
+      <div class="cart">
+  <button id="cartBtn">🛒 Pedido (<span id="cartCount">0</span>)</button>
+</div>
+
+<div class="cart-panel hidden" id="cartPanel">
+  <h3>Tu pedido</h3>
+  <ul id="cartItems"></ul>
+  <p><strong>Total: $<span id="cartTotal">0</span></strong></p>
+  <button id="clearCart">Vaciar</button>
+</div>
+
+
     </main>
 
     <footer class="footer">

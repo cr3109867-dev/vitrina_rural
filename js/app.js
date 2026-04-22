@@ -1,4 +1,6 @@
 import { catalog } from "../data/catalog.js";
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
 
 const cardsGrid = document.getElementById("cardsGrid");
 const searchInput = document.getElementById("searchInput");
@@ -19,12 +21,15 @@ const statCategories = document.getElementById("statCategories");
 let activeCategory = "all";
 let searchTerm = "";
 
+
+
 function init() {
   populateStats();
   renderFilters();
   renderCards(catalog);
   setupEvents();
   animateCounters();
+  updateCartUI();
 }
 
 function populateStats() {
@@ -75,9 +80,10 @@ function renderCards(items) {
             </div>
             <h3>${item.title}</h3>
             <p>${item.description}</p>
+            <strong class="price">$${item.price?.toLocaleString()}</strong>
             <div class="card__actions">
-              <button class="card__button card__button--primary" data-action="details" data-id="${item.id}">Ver detalle</button>
-              <button class="card__button card__button--ghost" data-action="highlight" data-id="${item.id}">Destacar</button>
+              <button class="card__button card__button--primary" data-action="details" data-id="${item.id}">Ver producto</button>
+              <button class="card__button card__button--ghost" data-action="add" data-id="${item.id}">Agregar al pedido</button>
             </div>
           </div>
         </article>
@@ -135,11 +141,9 @@ function setupEvents() {
       openDetails(selectedItem);
     }
 
-    if (action === "highlight") {
-      button.textContent = "Destacado";
-      button.disabled = true;
-      button.style.opacity = "0.7";
-    }
+    if (action === "add") {
+  addToCart(selectedItem);
+}
   });
 
   closeModal.addEventListener("click", () => detailModal.close());
@@ -150,6 +154,19 @@ function setupEvents() {
 
   contactForm.addEventListener("submit", handleSubmit);
 }
+
+document.getElementById("cartBtn").addEventListener("click", () => {
+  document.getElementById("cartPanel").classList.toggle("hidden");
+});
+
+
+document.getElementById("clearCart").addEventListener("click", () => {
+  cart = [];
+  localStorage.removeItem("cart");
+  updateCartUI();
+});
+
+
 
 function syncChips() {
   document.querySelectorAll(".chip").forEach((chip) => {
@@ -257,6 +274,36 @@ function animateCounters() {
 
 function capitalize(value) {
   return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+
+function addToCart(item) {
+  const existing = cart.find(p => p.id === item.id);
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...item, qty: 1 });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartUI();
+}
+
+
+function updateCartUI() {
+  const cartItems = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cartCount");
+  const cartTotal = document.getElementById("cartTotal");
+
+  cartItems.innerHTML = cart
+    .map(item => `<li>${item.title} x${item.qty}</li>`)
+    .join("");
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  cartTotal.textContent = total.toLocaleString();
+  cartCount.textContent = cart.length;
 }
 
 init();
